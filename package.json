@@ -1,0 +1,20 @@
+{
+  "name": "monsoon-racing",
+  "private": true,
+  "version": "3.0.0",
+  "scripts": {
+    "build": "esbuild src/app.jsx --minify --bundle --legal-comments=linked --outfile=docs/app.js && tailwindcss -i src/style.css -o docs/style.css --minify",
+    "preview": "npx --yes serve@14.2.8 -l tcp://127.0.0.1:4203 docs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}

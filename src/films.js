@@ -1,0 +1,13 @@
+import first from './run1.json'
+import second from './run2.json'
+import third from './run3.json'
+
+// Newest first. Each motion file describes the frames in presentation order.
+export const films = [
+  { id:3,slug:'iii',name:'After Dark',tag:'Night race',data:third,
+    note:'A camera rides beside the front tyre as car 27 hits the kerb. Watch for the sparks under the floor in the slow-motion replay.' },
+  { id:2,slug:'ii',name:'The Broadcast',tag:'Day race',data:second,
+    note:'The cockpit, pit wall and rear wing tell the story of the save. A second car closes in as the driver fights for grip.' },
+  { id:1,slug:'i',name:'First Pass',tag:'Original cut',data:first,
+    note:'The first running version follows car 27 around the bend and down the pit straight, then replays the slide from above.' }
+].map(f=>({...f,video:'./media/monsoon-'+f.slug+'.mp4',cover:'./media/'+f.slug+'.jpg'}))
