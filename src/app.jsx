@@ -88,7 +88,10 @@ function App(){
  const pct=frame/(n-1)*100
  function wake(){
    setQuiet(false);clearTimeout(hide.current)
-   hide.current=setTimeout(()=>setQuiet(true),2400)
+   hide.current=setTimeout(()=>{
+     if(area.current?.querySelector('.trans:hover, .timeline:hover, .sideLabel:hover') && matchMedia('(hover:hover)').matches)return
+     setQuiet(true)
+   },2400)
  }
  function pause(){
    playPromise.current++;wants.current=false
@@ -116,7 +119,7 @@ function App(){
    if(before&&before.readyState)before.currentTime=after.currentTime
    try{
      await Promise.all([after.play(),before?.play()])
-     if(exec===playPromise.current)setPlaying(true)
+     if(exec===playPromise.current){setPlaying(true);wake()}
    }catch(e){
      if(exec===playPromise.current&&e.name!=='AbortError')pause()
    }
@@ -163,13 +166,30 @@ function App(){
        el.playbackRate=rate
        if(!poster)el.currentTime=(desired.current+.35)/fps
      }
-     setBusy(false)
      if(wants.current)run()
+     else loaded()
      a.removeEventListener('loadedmetadata',ready);b?.removeEventListener('loadedmetadata',ready)
    }
-   a.addEventListener('loadedmetadata',ready);b?.addEventListener('loadedmetadata',ready)
+   // A shared frame can require two network seeks before the first image appears.
+   const streams=[a,b].filter(Boolean)
+   const loaded=()=>{if(streams.every(v=>v.readyState>=2&&!v.seeking))setBusy(false)}
+   const wait=setTimeout(()=>{
+     if(streams.some(v=>v.readyState<2||v.seeking)&&!streams.some(v=>v.error))setBusy(true)
+   },450)
+   for(const v of streams){
+     v.addEventListener('loadedmetadata',ready)
+     v.addEventListener('loadeddata',loaded)
+     v.addEventListener('seeked',loaded)
+   }
    ready()
-   return ()=>{a.removeEventListener('loadedmetadata',ready);b?.removeEventListener('loadedmetadata',ready)}
+   return ()=>{
+     clearTimeout(wait)
+     for(const v of streams){
+       v.removeEventListener('loadedmetadata',ready)
+       v.removeEventListener('loadeddata',loaded)
+       v.removeEventListener('seeked',loaded)
+     }
+   }
  },[film,split])
  useEffect(()=>{for(const el of [main.current,second.current])if(el)el.playbackRate=rate},[rate])
  useEffect(()=>{
@@ -216,7 +236,7 @@ function App(){
    if(playlist&&idx+1<films.length)choose(films[idx+1],true)
  }
  function loading(){if(wants.current)setBusy(true)}
- function recovered(){setBusy(false)}
+ function recovered(){setBusy(false);wake()}
  function failure(){pause();setError(true)}
  const chooseSide=(f,cmd,name)=><label className="sideLabel flex items-center gap-2"><span>{f.name}</span><CaretDown size={12}/><select aria-label={name} value={f.id} onChange={e=>cmd(byId(e.target.value))}>{films.map(v=><option value={v.id} key={v.id}>{v.name}</option>)}</select></label>
  return <main>
@@ -229,7 +249,7 @@ function App(){
  </header>
  <div className="theatre grid">
  <div className="left min-w-0">
- <div ref={area} className={'player relative overflow-hidden'+(full?' expanded':'')+(playing&&quiet?' asleep':'')} onPointerMove={wake} onPointerDown={wake} onFocus={wake}>
+ <div ref={area} className={'player relative overflow-hidden'+(full?' expanded':'')+(playing&&!busy&&quiet?' asleep':'')} onPointerMove={wake} onPointerLeave={wake} onPointerDown={wake} onFocus={wake}>
   <div className="filmStage">
    <video key={'main'+film.id} ref={main} playsInline muted={muted} preload={poster?"metadata":"auto"} src={film.video} onEnded={ended} onWaiting={loading} onPlaying={recovered} onError={failure} aria-label={film.name}/>
    {poster&&<img className="poster" alt="Car 27 on the wet circuit" src={film.cover}/>}
