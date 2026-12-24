@@ -25,12 +25,12 @@ function Notes({close}){
  return <dialog ref={dialog} aria-label="Film notes" onClose={close} onClick={e=>{if(e.target===dialog.current)close()}}>
   <div className="dialogContent">
   <div className="flex items-center justify-between"><p className="eyebrow orange">Film notes</p><Button className="icon" title="Close notes" onClick={close}><X size={23}/></Button></div>
-  <h2>One corner, three cuts.</h2>
-  <p>On lap 38, car 27 loses rear grip as it rides a wet kerb. The driver countersteers while the next car closes in. Each cut runs for 30 seconds, including two slow-motion replays.</p>
+  <h2>One corner, four cuts.</h2>
+  <p>On lap 38, car 27 loses rear grip as it rides a wet kerb. The driver countersteers while the next car closes in. Each cut runs for 30 seconds, with a slow-motion replay at the end.</p>
   <p>Python builds the cars, the circuit and the camera paths in Blender. A custom Metal renderer adds moving reflections, tyre spray and motion blur. Sound supplied the engine and rain effects.</p>
   <p>The drivers, teams and timing are fictional. The speed and slide angle come from the animated car’s path, including the slower replay clock. There is no recorded race telemetry.</p>
   <h3>Review controls</h3>
-  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Select a cut','1  2  3'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Previous or next shot','[  ]'],['Select a cut','1  2  3  4'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
   <a className="reference" href="https://x.com/reach_vb/status/2135471966010118655" target="_blank" rel="noreferrer">See the inspiration by @reach_vb <ArrowUpRight/></a>
   </div></dialog>
 }
@@ -76,7 +76,7 @@ function App(){
  const [notes,setNotes]=useState(false)
  const [copied,setCopied]=useState('')
  const [error,setError]=useState(false)
- const [poster,setPoster]=useState(!start&&!initialRef&&initial===films[0])
+ const [poster,setPoster]=useState(!query.has('frame')&&!initialRef&&initial===films[0])
  const [busy,setBusy]=useState(false)
  const [quiet,setQuiet]=useState(false)
  const main=useRef(),second=useRef(),area=useRef(),desired=useRef(start),wants=useRef(false)
@@ -84,7 +84,9 @@ function App(){
  const [playlist,setPlaylist]=useState(false)
  const n=film.data.speed.length
  const stamp=i=>pad(Math.floor(i/fps))+'.'+pad(Math.floor(i%fps*100/fps))
- const active=film.data.shots.filter(s=>s[0]<=frame).at(-1)
+ const shots=film.data.shots
+ const shot=shots.findLastIndex(([start])=>start<=frame)
+ const active=shots[shot]
  const pct=frame/(n-1)*100
  function wake(){
    setQuiet(false);clearTimeout(hide.current)
@@ -221,6 +223,10 @@ function App(){
      const k=e.key.toLowerCase()
      if(k===' '&&!e.target.closest('button,a')){e.preventDefault();toggle()}
      if(['arrowright','arrowleft'].includes(k)){e.preventDefault();jump(frame+(k==='arrowright'?1:-1)*(e.shiftKey?fps:1))}
+     if(k==='['||k===']'){
+       e.preventDefault()
+       jump(shots[clamp(shot+(k===']'?1:-1),0,shots.length-1)][0],false)
+     }
      if(k==='m')setMuted(!muted)
      if(k==='c')compare()
      if(k==='f')fullscreen()
@@ -276,6 +282,12 @@ function App(){
        <span className="timer">{stamp(frame)} <span>/ 30.00</span></span>
       </div>
       <div className="flex items-center gap-2">
+       <label className="shotPicker" title={'Jump to shot · '+active[1]}>
+        <span>Shot {pad(shot+1)}</span><CaretDown size={12}/>
+        <select aria-label="Jump to shot" value={active[0]} onChange={e=>{jump(+e.target.value,false);e.target.blur()}}>
+         {shots.map(([at,title],i)=><option key={at} value={at}>{pad(i+1)} · {title} ({stamp(at)} s)</option>)}
+        </select>
+       </label>
        <label className="rate">{rate}×<select aria-label="Playback speed" value={rate} onChange={e=>setRate(+e.target.value)}>{rates.map(r=><option key={r} value={r}>{r}×</option>)}</select></label>
        <Button className="icon" title={muted?'Unmute':'Mute'} onClick={()=>setMuted(!muted)}>{muted?<SpeakerSlash/>:<SpeakerHigh/>}</Button>
        <Button className="icon" title={full?'Exit full screen':'Full screen'} onClick={fullscreen}>{full?<CornersIn/>:<CornersOut/>}</Button>

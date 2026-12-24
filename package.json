@@ -1,10 +1,11 @@
 {
   "name": "monsoon-racing",
   "private": true,
-  "version": "3.0.0",
+  "version": "4.0.0",
   "scripts": {
-    "build": "esbuild src/app.jsx --minify --bundle --legal-comments=linked --outfile=docs/app.js && tailwindcss -i src/style.css -o docs/style.css --minify && esbuild src/varanasi.jsx --minify --bundle --legal-comments=linked --outfile=docs/varanasi/film.js && tailwindcss -i src/varanasi.css -o docs/varanasi/film.css --minify",
-    "preview": "npx --yes serve@14.2.8 -l tcp://127.0.0.1:4203 docs"
+    "build": "npm run build:race && esbuild src/varanasi.jsx --minify --bundle --legal-comments=linked --outfile=docs/varanasi/film.js && tailwindcss -i src/varanasi.css -o docs/varanasi/film.css --minify",
+    "preview": "npx --yes serve@14.2.8 -l tcp://127.0.0.1:4203 docs",
+    "build:race": "esbuild src/app.jsx --minify --bundle --legal-comments=linked --outfile=docs/app.js && tailwindcss -i src/style.css -o docs/style.css --minify"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

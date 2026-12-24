@@ -8,12 +8,13 @@ The film is an artistic interpretation. Background reading includes the [Kashi p
 
 ## Monsoon
 
-[Watch all three cuts](https://nipunbatra.github.io/monsoon-racing/) · [Compare the slide at 8.88 seconds](https://nipunbatra.github.io/monsoon-racing/?cut=3&compare=2&frame=445)
+[Watch all four cuts](https://nipunbatra.github.io/monsoon-racing/) · [Compare the slide at 8.88 seconds](https://nipunbatra.github.io/monsoon-racing/?cut=4&compare=3&frame=445)
 
-Car 27 slides on a wet kerb, catches the car and defends second place. These are three original 30-second animated films of the same fictional incident. Each web cut runs at 1080p and 50 fps.
+Car 27 slides on a wet kerb, catches the car and defends second place. These are four original 30-second animated films of the same fictional incident. Each web cut runs at 1080p and 50 fps.
 
 | Cut | Cameras | What to watch for |
 | --- | ---: | --- |
+| 04 · First Light | 14 | The driver’s view at dawn, a duel across the bridge and a slow-motion close-up of the rear tyre |
 | 03 · After Dark | 12 | A wheel-mounted shot, a chase under floodlights, and a low orbit through the sparks |
 | 02 · The Broadcast | 8 | A continuous trackside pan and a rear-facing view of the approaching car |
 | 01 · First Pass | 8 | The original race feed and first overhead replay |
@@ -22,7 +23,7 @@ Python generates a Blender scene and the car paths. A Metal renderer adds water,
 
 ## Reviewing a frame
 
-Use the arrow keys to step one frame or Shift with an arrow to jump one second. Press C to compare cuts, then drag the divider. The right-hand film supplies the sound and telemetry. Both cuts use the same presentation time, so the first version's edits can show a different camera. The speed trace follows the simulated car through its replay clock. It is not recorded race telemetry.
+Choose **Shot** to jump to a camera angle. Press **[** or **]** to switch shots, and **1** to **4** to switch cuts. Use the arrow keys to step one frame or Shift with an arrow to jump one second. Press C to compare cuts, then drag the divider. The right-hand film supplies the sound and telemetry. Both cuts use the same presentation time, so the first version's edits can show a different camera. The speed trace follows the simulated car through its replay clock. It is not recorded race telemetry.
 
 Use **Copy frame link** to share that exact view. Query parameters are `cut`, optional `compare`, and the one-based `frame` from 1 to 1500.
 
@@ -40,8 +41,8 @@ Open http://127.0.0.1:4203/. The preview server accepts HTTP byte ranges for acc
 
 ## Adding another 30-second cut
 
-1. Save the 50 fps H.264/AAC web version as `docs/media/monsoon-iv.mp4` and a 16:9 cover as `docs/media/iv.jpg`. Move the MP4 index to the front with FFmpeg's `-movflags +faststart`.
-2. Export motion data into `src/run4.json` in the same shape as `src/run3.json`. Include a speed in km/h and slip angle in degrees for each of the 1,500 frames. Shot starts and replay start are zero-based.
+1. Save the 50 fps H.264/AAC web version as `docs/media/monsoon-v.mp4` and a 16:9 cover as `docs/media/v.jpg`. Move the MP4 index to the front with FFmpeg's `-movflags +faststart`.
+2. Export motion data into `src/run5.json` in the same shape as `src/run4.json`. Include a speed in km/h and slip angle in degrees for each of the 1,500 frames. Shot starts and replay start are zero-based.
 3. Import the data in `src/films.js` and prepend the new entry. Update the share image and preload in `docs/index.html`.
 4. Run the build and preview. Check seeking, comparison, phone layout and share links before committing the source and built assets.
 

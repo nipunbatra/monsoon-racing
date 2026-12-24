@@ -65,8 +65,8 @@ select{position:absolute;inset:0;width:100%;height:100%;opacity:0;color:white;ba
 .auto i:after{content:'';display:block;width:11px;height:11px;background:#dcdddf;border-radius:100%;transition:transform .2s}
 .auto[aria-pressed=true] i{background:var(--accent)}
 .auto[aria-pressed=true] i:after{transform:translateX(14px);background:#131313}
-.versions{flex:1;grid-template-rows:repeat(3,1fr);gap:0;margin:8px 0 13px}
-.filmRow{display:grid;grid-template-columns:47% 1fr;align-items:center;text-align:left;gap:clamp(13px,1.24vw,24px)}
+.versions{flex:1;grid-template-rows:repeat(4,1fr);gap:0;margin:8px 0 13px}
+.filmRow{display:grid;grid-template-columns:41% 1fr;align-items:center;text-align:left;gap:clamp(13px,1.24vw,24px)}
 .filmRow+.filmRow{border-top:1px solid var(--line)}
 .thumb{width:100%;aspect-ratio:1.76;background:#191b1f;border-radius:5px;overflow:hidden}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.89);transition:transform .38s cubic-bezier(.19,1,.22,1),filter .3s}
@@ -112,7 +112,7 @@ dialog dd{font:500 12px var(--mono);color:#fff}
 @media(max-width:1199px){
 .theatre{grid-template-columns:minmax(0,1fr) 28%;gap:24px}
 .versions{margin:3px 0 9px}
-.filmRow{grid-template-columns:45% 1fr;gap:13px}
+.filmRow{grid-template-columns:40% 1fr;gap:13px}
 .rowText{gap:1px}.rowText .subtle{font-size:12px}
 .auto{font-size:12px}
 }
@@ -120,8 +120,8 @@ dialog dd{font:500 12px var(--mono);color:#fff}
 main{width:92%}.theatre{display:flex;flex-direction:column;gap:20px}
 aside{display:grid!important;grid-template-columns:1fr auto;gap:16px;align-items:center}
 .sidehead{gap:24px;justify-content:flex-start}
-.versions{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:20px;grid-row:2;grid-column:1/-1;margin:0}
-.filmRow+.filmRow{border-top:0}.filmRow{grid-template-columns:46% 1fr}
+.versions{grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:20px;grid-row:2;grid-column:1/-1;margin:0}
+.filmRow+.filmRow{border-top:0}.filmRow{grid-template-columns:38% 1fr}
 .compare{padding:0 18px;height:38px;font-size:13px}
 .caption{border-top:1px solid var(--line);padding-top:22px}
 .actions .textbtn span{display:none}.actions svg{width:21px;height:21px}
@@ -149,7 +149,7 @@ header .textbtn{font-size:12px;gap:6px}
 .sidehead{gap:13px}.sidehead h2{font-size:17px}
 .auto{gap:6px;font-size:11px}.compare{font-size:12px;height:35px;gap:6px;padding:0 10px}
 aside{gap:13px}.versions{gap:8px}
-.activeBadge{width:19px;height:16px}.rowText h3{font-size:clamp(12px,3.51vw,16px)}
+.activeBadge{width:19px;height:16px}.rowText h3{font-size:clamp(12px,3.13vw,15px)}
 .caption{gap:7px;position:relative}.actions{position:absolute;right:0;top:18px;gap:16px}
 .caption h1{font-size:26px}.titleline{gap:11px}.cut{font-size:9px}
 .caption p{font-size:14px}.stat{font-size:27px}.chart{height:72px}.trace{padding:20px 0}
@@ -163,3 +163,24 @@ footer{font-size:10px;gap:10px}
 .nextFilm .eyebrow{color:#efbd83}
 .nextFilm:hover{color:#efbd83}
 @media(max-width:500px){.nextFilm{gap:12px}.nextFilm .eyebrow{font-size:10px}}
+
+.shotPicker{position:relative;display:flex;align-items:center;gap:5px;height:34px;padding:0 7px;color:#fff;font:500 12px/1 var(--mono);white-space:nowrap}
+.shotPicker:hover{color:var(--accent)}
+.shotPicker select{position:absolute;inset:0;opacity:0;width:100%;height:100%;color-scheme:dark}
+.shotPicker:focus-within{outline:2px solid var(--accent);outline-offset:1px;border-radius:4px}
+@media(max-width:1010px){
+  .versions{gap:11px}.filmRow{gap:10px}
+  .rowText h3{font-size:14px}.rowText{gap:1px}
+}
+@media(max-width:860px){
+  .filmRow{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.rowText .subtle{display:none}
+}
+@media(max-width:570px){
+  .versions{gap:8px}.rowText h3{font-size:clamp(12px,3.1vw,15px)}.rowText .eyebrow{font-size:9px}
+  .shotPicker{font-size:11px;gap:2px;padding:0 3px}.timer span{display:none}
+}
+@media(max-width:370px){
+  .trans .icon,.play{width:26px;min-width:26px}.shotPicker{padding:0 1px}.timer{margin-left:1px}
+  .versions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.filmRow{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:7px}
+  .rowText h3{font-size:11px}.caption h1{font-size:22px}.actions{gap:10px}.caption .titleline{gap:8px}
+}
