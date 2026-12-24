@@ -2,6 +2,7 @@ import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight, BookOpenText, GithubLogo, Play, Pause, SpeakerHigh, SpeakerSlash, CornersOut, CornersIn, Columns, DownloadSimple, X, ArrowsOutLineHorizontal, Check, LinkSimple, ArrowCounterClockwise, Waveform, SkipBack, SkipForward, CaretDown} from '@phosphor-icons/react'
 import {films} from './films.js'
+import Review from './Review.jsx'
 
 const pad=(n,l=2)=>String(n).padStart(l,'0')
 const repo='https://github.com/nipunbatra/monsoon-racing'
@@ -25,12 +26,12 @@ function Notes({close}){
  return <dialog ref={dialog} aria-label="Film notes" onClose={close} onClick={e=>{if(e.target===dialog.current)close()}}>
   <div className="dialogContent">
   <div className="flex items-center justify-between"><p className="eyebrow orange">Film notes</p><Button className="icon" title="Close notes" onClick={close}><X size={23}/></Button></div>
-  <h2>One corner, four cuts.</h2>
+  <h2>One corner, five cuts.</h2>
   <p>On lap 38, car 27 loses rear grip as it rides a wet kerb. The driver countersteers while the next car closes in. Each cut runs for 30 seconds, with a slow-motion replay at the end.</p>
   <p>Python builds the cars, the circuit and the camera paths in Blender. A custom Metal renderer adds moving reflections, tyre spray and motion blur. Sound supplied the engine and rain effects.</p>
   <p>The drivers, teams and timing are fictional. The speed and slide angle come from the animated car’s path, including the slower replay clock. There is no recorded race telemetry.</p>
   <h3>Review controls</h3>
-  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Previous or next shot','[  ]'],['Select a cut','1  2  3  4'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Previous or next shot','[  ]'],['Select a cut','1  2  3  4  5'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
   <a className="reference" href="https://x.com/reach_vb/status/2135471966010118655" target="_blank" rel="noreferrer">See the inspiration by @reach_vb <ArrowUpRight/></a>
   </div></dialog>
 }
@@ -49,7 +50,7 @@ function Trace({film,frame,seek}){
    <div><span className="eyebrow">Slide angle</span><div className="stat">{Math.abs(slip[idx]).toFixed(1)}<small>°</small></div></div>
   </div>
   <div className="chartwrap">
-   <div className="flex justify-between items-center gap-3"><span className="eyebrow">Speed over time</span><span className="subtle">{hover!==null?'Jump to '+(idx/fps).toFixed(2)+' s':'Simulated telemetry'}</span></div>
+   <div className="flex justify-between items-center gap-3"><span className="eyebrow">Car 27 speed</span><span className="subtle">{hover!==null?'Jump to '+(idx/fps).toFixed(2)+' s':'Simulated telemetry'}</span></div>
    <div className="chart" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);seek(move(e))}} onPointerMove={e=>{let i=move(e);setHover(i);if(e.currentTarget.hasPointerCapture(e.pointerId))seek(i)}} onPointerLeave={()=>setHover(null)} onPointerUp={()=>setHover(null)}>
     <svg viewBox={'0 0 '+(speed.length-1)+' 76'} preserveAspectRatio="none" aria-hidden="true">
      <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ff6635" stopOpacity=".19"/><stop offset="100%" stopColor="#ff6635" stopOpacity=".01"/></linearGradient></defs>
@@ -243,17 +244,22 @@ function App(){
  }
  function loading(){if(wants.current)setBusy(true)}
  function recovered(){setBusy(false);wake()}
+ useEffect(()=>{
+   const section=location.hash.slice(1)
+   if(section)requestAnimationFrame(()=>document.getElementById(section)?.scrollIntoView())
+ },[])
  function failure(){pause();setError(true)}
  const chooseSide=(f,cmd,name)=><label className="sideLabel flex items-center gap-2"><span>{f.name}</span><CaretDown size={12}/><select aria-label={name} value={f.id} onChange={e=>cmd(byId(e.target.value))}>{films.map(v=><option value={v.id} key={v.id}>{v.name}</option>)}</select></label>
  return <main>
  <header className="flex items-center justify-between">
   <Brand/>
   <div className="flex items-center gap-6">
-   <button className="textbtn" onClick={()=>{pause();setNotes(true)}}><BookOpenText size={18}/>Film notes</button>
+   <a className="textbtn scoreLink" href="#scorecard">Scorecard</a>
+   <button className="textbtn notesButton" onClick={()=>{pause();setNotes(true)}}><BookOpenText size={18}/>Film notes</button>
    <a className="textbtn github" href={repo} target="_blank" rel="noreferrer" aria-label="View on GitHub"><GithubLogo weight="fill" size={19}/><span>GitHub</span><ArrowUpRight size={14}/></a>
   </div>
  </header>
- <div className="theatre grid">
+ <div className="theatre grid" id="player">
  <div className="left min-w-0">
  <div ref={area} className={'player relative overflow-hidden'+(full?' expanded':'')+(playing&&!busy&&quiet?' asleep':'')} onPointerMove={wake} onPointerLeave={wake} onPointerDown={wake} onFocus={wake}>
   <div className="filmStage">
@@ -319,8 +325,9 @@ function App(){
    </div>
  </div>
  <Trace film={film} frame={frame} seek={jump}/>
+ <Review film={film} repo={repo}/>
  <a href="./varanasi/" className="nextFilm flex items-center"><img alt="" src="./varanasi/shot-4.jpg"/><div><span className="eyebrow">India in Motion</span><h3>Ganga Aarti · Varanasi</h3></div><ArrowUpRight className="ml-auto" size={21}/></a>
- <footer className="flex items-center justify-between"><span>Car 27 &nbsp; / &nbsp; {active[1]}</span><span>Frame {pad(frame+1,4)} &nbsp; / &nbsp; 1500 &nbsp; · &nbsp; 50 fps</span></footer>
+ <footer className="flex items-center justify-between"><span>Camera &nbsp; / &nbsp; {active[1]}</span><span>Frame {pad(frame+1,4)} &nbsp; / &nbsp; 1500 &nbsp; · &nbsp; 50 fps</span></footer>
  {notes&&<Notes close={()=>setNotes(false)}/>}
  </main>
 }

@@ -1,0 +1,212 @@
+{
+  "1": {
+    "overlap": {
+      "luma": 71.3,
+      "contrast": 69.1,
+      "colour": 34.5,
+      "edges": 75.7,
+      "motion": 85.5,
+      "highlights": 77.3
+    },
+    "geometry": {
+      "speed_error_kmh": {
+        "p95": 3.833,
+        "max": 5.828,
+        "at": 146
+      },
+      "slip_error_deg": {
+        "p95": 0.164,
+        "max": 0.222,
+        "at": 117
+      },
+      "hub_gap_mm": {
+        "p95": 3.234,
+        "max": 5.357,
+        "at": 377
+      },
+      "roll_error_mm": {
+        "p95": 72.781,
+        "max": 314.281,
+        "at": 416
+      }
+    },
+    "dark": {
+      "p95": 10.605,
+      "max": 90.139,
+      "at": 1045
+    },
+    "white": {
+      "p95": 1.017,
+      "max": 3.695,
+      "at": 1044
+    }
+  },
+  "2": {
+    "overlap": {
+      "luma": 89.1,
+      "contrast": 84.1,
+      "colour": 75.0,
+      "edges": 74.8,
+      "motion": 70.5,
+      "highlights": 69.8
+    },
+    "geometry": {
+      "speed_error_kmh": {
+        "p95": 3.667,
+        "max": 5.471,
+        "at": 146
+      },
+      "slip_error_deg": {
+        "p95": 0.142,
+        "max": 0.19,
+        "at": 117
+      },
+      "hub_gap_mm": {
+        "p95": 2.056,
+        "max": 5.079,
+        "at": 377
+      },
+      "roll_error_mm": {
+        "p95": 231.723,
+        "max": 490.792,
+        "at": 409
+      }
+    },
+    "dark": {
+      "p95": 1.042,
+      "max": 90.321,
+      "at": 1077
+    },
+    "white": {
+      "p95": 0.598,
+      "max": 4.583,
+      "at": 1092
+    }
+  },
+  "3": {
+    "overlap": {
+      "luma": 13.9,
+      "contrast": 86.8,
+      "colour": 16.9,
+      "edges": 70.9,
+      "motion": 86.4,
+      "highlights": 69.1
+    },
+    "geometry": {
+      "speed_error_kmh": {
+        "p95": 3.667,
+        "max": 5.471,
+        "at": 146
+      },
+      "slip_error_deg": {
+        "p95": 0.142,
+        "max": 0.19,
+        "at": 117
+      },
+      "hub_gap_mm": {
+        "p95": 2.056,
+        "max": 5.079,
+        "at": 377
+      },
+      "roll_error_mm": {
+        "p95": 231.723,
+        "max": 490.792,
+        "at": 409
+      }
+    },
+    "dark": {
+      "p95": 19.169,
+      "max": 29.158,
+      "at": 575
+    },
+    "white": {
+      "p95": 0.661,
+      "max": 1.537,
+      "at": 788
+    }
+  },
+  "4": {
+    "overlap": {
+      "luma": 29.3,
+      "contrast": 61.7,
+      "colour": 24.8,
+      "edges": 78.5,
+      "motion": 76.1,
+      "highlights": 60.8
+    },
+    "geometry": {
+      "speed_error_kmh": {
+        "p95": 3.667,
+        "max": 5.471,
+        "at": 146
+      },
+      "slip_error_deg": {
+        "p95": 0.142,
+        "max": 0.19,
+        "at": 117
+      },
+      "hub_gap_mm": {
+        "p95": 0.0,
+        "max": 0.0,
+        "at": 103
+      },
+      "roll_error_mm": {
+        "p95": 25.038,
+        "max": 30.476,
+        "at": 144
+      }
+    },
+    "dark": {
+      "p95": 9.735,
+      "max": 21.378,
+      "at": 582
+    },
+    "white": {
+      "p95": 1.75,
+      "max": 5.019,
+      "at": 873
+    }
+  },
+  "5": {
+    "overlap": {
+      "luma": 89.7,
+      "contrast": 75.6,
+      "colour": 84.3,
+      "edges": 75.6,
+      "motion": 90.6,
+      "highlights": 76.1
+    },
+    "geometry": {
+      "speed_error_kmh": {
+        "p95": 0.048,
+        "max": 0.255,
+        "at": 237
+      },
+      "slip_error_deg": {
+        "p95": 0.047,
+        "max": 0.15,
+        "at": 1
+      },
+      "hub_gap_mm": {
+        "p95": 0.0,
+        "max": 0.0,
+        "at": 103
+      },
+      "roll_error_mm": {
+        "p95": 1.865,
+        "max": 8.254,
+        "at": 397
+      }
+    },
+    "dark": {
+      "p95": 0.0,
+      "max": 0.0,
+      "at": 1
+    },
+    "white": {
+      "p95": 0.02,
+      "max": 0.118,
+      "at": 378
+    }
+  }
+}

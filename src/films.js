@@ -2,9 +2,12 @@ import first from './run1.json'
 import second from './run2.json'
 import third from './run3.json'
 import fourth from './run4.json'
+import fifth from './run5.json'
 
 // Newest first. Each motion file describes the frames in presentation order.
 export const films = [
+  { id:5,slug:'v',name:'Slipstream',tag:'Rain race',data:fifth,
+    note:'Car 02 closes in through the spray. Watch from the cockpit as car 27 holds its line across the bridge.' },
   { id:4,slug:'iv',name:'First Light',tag:'Dawn race',data:fourth,
     note:'See the slide from the cockpit, then watch car 27 hold off car 02 over the bridge as sunlight breaks through the spray.' },
   { id:3,slug:'iii',name:'After Dark',tag:'Night race',data:third,

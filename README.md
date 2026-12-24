@@ -8,12 +8,13 @@ The film is an artistic interpretation. Background reading includes the [Kashi p
 
 ## Monsoon
 
-[Watch all four cuts](https://nipunbatra.github.io/monsoon-racing/) · [Compare the slide at 8.88 seconds](https://nipunbatra.github.io/monsoon-racing/?cut=4&compare=3&frame=445)
+[Watch all five cuts](https://nipunbatra.github.io/monsoon-racing/) · [Compare the slide at 8.88 seconds](https://nipunbatra.github.io/monsoon-racing/?cut=5&compare=4&frame=445)
 
-Car 27 slides on a wet kerb, catches the car and defends second place. These are four original 30-second animated films of the same fictional incident. Each web cut runs at 1080p and 50 fps.
+Car 27 slides on a wet kerb, catches the car and defends second place. These are five original 30-second animated films of the same fictional incident. Each web cut runs at 1080p and 50 fps.
 
 | Cut | Cameras | What to watch for |
 | --- | ---: | --- |
+| 05 · Slipstream | 15 | Car 02’s view across the bridge, a carbon halo and reflections from the moving circuit |
 | 04 · First Light | 14 | The driver’s view at dawn, a duel across the bridge and a slow-motion close-up of the rear tyre |
 | 03 · After Dark | 12 | A wheel-mounted shot, a chase under floodlights, and a low orbit through the sparks |
 | 02 · The Broadcast | 8 | A continuous trackside pan and a rear-facing view of the approaching car |
@@ -23,9 +24,15 @@ Python generates a Blender scene and the car paths. A Metal renderer adds water,
 
 ## Reviewing a frame
 
-Choose **Shot** to jump to a camera angle. Press **[** or **]** to switch shots, and **1** to **4** to switch cuts. Use the arrow keys to step one frame or Shift with an arrow to jump one second. Press C to compare cuts, then drag the divider. The right-hand film supplies the sound and telemetry. Both cuts use the same presentation time, so the first version's edits can show a different camera. The speed trace follows the simulated car through its replay clock. It is not recorded race telemetry.
+Choose **Shot** to jump to a camera angle. Press **[** or **]** to switch shots, and **1** to **5** to switch cuts. Use the arrow keys to step one frame or Shift with an arrow to jump one second. Press C to compare cuts, then drag the divider. The right-hand film supplies the sound and telemetry. Both cuts use the same presentation time, so the first version's edits can show a different camera. The speed trace follows the simulated car through its replay clock. It is not recorded race telemetry.
 
 Use **Copy frame link** to share that exact view. Query parameters are `cut`, optional `compare`, and the one-based `frame` from 1 to 1500.
+
+## Comparing the cuts
+
+The [scorecard](https://nipunbatra.github.io/monsoon-racing/#scorecard) separates image measurements from checks on the car’s motion. Select a cut to highlight its results. Follow the largest roll error link to inspect that frame. The [changelog](https://nipunbatra.github.io/monsoon-racing/#changelog) links each change to a comparison with the previous cut.
+
+The source data and reproduction steps are in [scoring](scoring/). [Download the 7,500-frame table](https://nipunbatra.github.io/monsoon-racing/frame-data.csv) for the raw image measurements and errors across the five films.
 
 ## Running the player
 
@@ -41,9 +48,10 @@ Open http://127.0.0.1:4203/. The preview server accepts HTTP byte ranges for acc
 
 ## Adding another 30-second cut
 
-1. Save the 50 fps H.264/AAC web version as `docs/media/monsoon-v.mp4` and a 16:9 cover as `docs/media/v.jpg`. Move the MP4 index to the front with FFmpeg's `-movflags +faststart`.
-2. Export motion data into `src/run5.json` in the same shape as `src/run4.json`. Include a speed in km/h and slip angle in degrees for each of the 1,500 frames. Shot starts and replay start are zero-based.
+1. Save the 50 fps H.264/AAC web version as `docs/media/monsoon-vi.mp4` and a 16:9 cover as `docs/media/vi.jpg`. Move the MP4 index to the front with FFmpeg's `-movflags +faststart`.
+2. Export motion data into `src/run6.json` in the same shape as `src/run5.json`. Include a speed in km/h and slip angle in degrees for each of the 1,500 frames. Shot starts and replay start are zero-based.
 3. Import the data in `src/films.js` and prepend the new entry. Update the share image and preload in `docs/index.html`.
-4. Run the build and preview. Check seeking, comparison, phone layout and share links before committing the source and built assets.
+4. Add the measurements and regenerate the scorecard following [scoring/README.md](scoring/README.md). Add a frame and a short change description to `src/Review.jsx`.
+5. Run `npm run build:race` and preview. Check seeking, comparison, phone layout and share links before committing the source and built assets.
 
 Fonts are self-hosted. See `docs/fonts/` for the font licenses.
