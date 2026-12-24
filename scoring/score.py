@@ -85,6 +85,31 @@ def image_scores(ref, img):
     return scores
 
 
+def shot_breakdown(ref, img, shots):
+    """Measure each shot and retain one-based links to the first peak."""
+    starts = [s for s, _ in shots]
+    assert starts[0] == 0 and starts == sorted(set(starts)) and starts[-1] < len(img)
+    out = {}
+    for key in CH:
+        skip = int(key == "motion")
+        band = np.percentile(ref[key][skip:], [10, 90]).round(3).tolist()
+        rows = []
+        for first, end in zip(starts, starts[1:] + [len(img)]):
+            first += skip
+            segment = img[key][first:end]
+            if not len(segment):
+                rows.append(None)
+                continue
+            peak = int(np.argmax(segment))
+            rows.append({
+                "mean": round(float(segment.mean()), 3),
+                "peak": round(float(segment[peak]), 3),
+                "at": first + peak + 1,
+            })
+        out[key] = {"band": band, "rows": rows}
+    return out
+
+
 if __name__ == "__main__":
     ref = read("reference.csv")
     rows = []
@@ -112,6 +137,7 @@ if __name__ == "__main__":
         dark = stats(img["shadows"])
         white = stats(img["whites"])
         record[cut] = {"overlap": scores, "geometry": kin, "dark": dark, "white": white}
+        record[cut]["byShot"] = shot_breakdown(ref, img, trace["shots"])
         for i in range(1500):
             shot = next(t for start, t in reversed(trace["shots"]) if i >= start)
             rows.append(

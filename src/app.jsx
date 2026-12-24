@@ -26,12 +26,12 @@ function Notes({close}){
  return <dialog ref={dialog} aria-label="Film notes" onClose={close} onClick={e=>{if(e.target===dialog.current)close()}}>
   <div className="dialogContent">
   <div className="flex items-center justify-between"><p className="eyebrow orange">Film notes</p><Button className="icon" title="Close notes" onClick={close}><X size={23}/></Button></div>
-  <h2>One corner, five cuts.</h2>
+  <h2>One corner, six cuts.</h2>
   <p>On lap 38, car 27 loses rear grip as it rides a wet kerb. The driver countersteers while the next car closes in. Each cut runs for 30 seconds, with a slow-motion replay at the end.</p>
   <p>Python builds the cars, the circuit and the camera paths in Blender. A custom Metal renderer adds moving reflections, tyre spray and motion blur. Sound supplied the engine and rain effects.</p>
   <p>The drivers, teams and timing are fictional. The speed and slide angle come from the animated car’s path, including the slower replay clock. There is no recorded race telemetry.</p>
   <h3>Review controls</h3>
-  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Previous or next shot','[  ]'],['Select a cut','1  2  3  4  5'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+  <dl>{[['Play or pause','Space'],['Step one frame','←  →'],['Step one second','Shift + ←  →'],['Previous or next shot','[  ]'],['Select a cut','1  2  3  4  5  6'],['Compare','C'],['Mute','M'],['Full screen','F']].map(([a,b])=><div className="flex justify-between" key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
   <a className="reference" href="https://x.com/reach_vb/status/2135471966010118655" target="_blank" rel="noreferrer">See the inspiration by @reach_vb <ArrowUpRight/></a>
   </div></dialog>
 }
@@ -308,7 +308,7 @@ function App(){
   <div className="versions grid">
    {films.map(v=><button key={v.id} className="filmRow" aria-pressed={film===v} onClick={()=>choose(v)}>
      <div className="thumb relative"><img src={v.cover} alt=""/>{film===v&&<div className="activeBadge">{playing?<Waveform size={15}/>:<Play size={11} weight="fill"/>}</div>}</div>
-     <div className="rowText"><span className="eyebrow">Cut {pad(v.id)}</span><h3>{v.name}</h3><span className="subtle">{v.data.shots.length} cameras</span></div>
+     <div className="rowText"><div><span className="eyebrow">Cut {pad(v.id)}</span><span className="subtle">{v.data.shots.length} cameras</span></div><h3>{v.name}</h3></div>
    </button>)}
   </div>
   <button className="compare flex items-center justify-center gap-2" aria-pressed={!!split} onClick={compare}>{split?<X size={19}/>:<Columns size={18}/>}{split?'Exit comparison':'Compare cuts'}</button>

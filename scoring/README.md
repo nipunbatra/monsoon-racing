@@ -18,16 +18,20 @@ The script regenerates `src/scores.json` and `docs/frame-data.csv`. The CSV has 
 To resample an individual web film, install FFmpeg and run the following command. The frame analysis reads the 1080p public copy with its original timing. It ignores sound.
 
 ```sh
-python3 scoring/metrics.py docs/media/monsoon-v.mp4 scoring/data/image-5.csv
+python3 scoring/metrics.py docs/media/monsoon-vi.mp4 scoring/data/image-6.csv
 ```
 
 The Blender samples come from the local scene files delivered with each cut. If you have one of those scenes, you can regenerate its sample CSV. Blender 5.3.1 was used for these exports.
 
 ```sh
-blender -b /path/to/Monsoon-V.blend --python-exit-code 1 -P scoring/pose.py -- scoring/data/motion-5.csv
+blender -b /path/to/Monsoon-VI.blend --python-exit-code 1 -P scoring/pose.py -- scoring/data/motion-6.csv
 ```
 
 For another cut, choose its next numeric ID and add its telemetry and both CSVs before rebuilding. The tests expect 1,500 frames per cut at 50 fps. Video decoder or colour conversion differences can change values slightly. Keeping the measured CSVs lets readers reproduce the charts separately from the renderer.
+
+## Inspect one shot
+
+Open the [shot breakdown](https://nipunbatra.github.io/monsoon-racing/#shots) and choose a film and image property. The axis for each property spans the same range across all films. Each row shows the mean for one shot. Its link opens the first frame at the shot maximum. The shaded interval spans the 10th through 90th percentiles across all reference frames for that property. This gives a common scale even when the reference uses different camera angles. The whole-film comparison includes change across cuts. The per-shot change omits the first frame in each shot to avoid treating a cut as movement inside that shot. Change statistics for the reference omit the first frame of the film.
 
 ## Image measurements
 

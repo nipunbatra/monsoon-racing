@@ -1,7 +1,7 @@
 {
   "name": "monsoon-racing",
   "private": true,
-  "version": "5.0.0",
+  "version": "6.0.0",
   "scripts": {
     "build": "npm run build:race && esbuild src/varanasi.jsx --minify --bundle --legal-comments=linked --outfile=docs/varanasi/film.js && tailwindcss -i src/varanasi.css -o docs/varanasi/film.css --minify",
     "preview": "npx --yes serve@14.2.8 -l tcp://127.0.0.1:4203 docs",

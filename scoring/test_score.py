@@ -1,7 +1,7 @@
 import unittest
 
 import numpy as np
-from score import DATA, distribution, evaluate_poses, read
+from score import CH, DATA, distribution, evaluate_poses, read, shot_breakdown
 
 
 class ScoreTests(unittest.TestCase):
@@ -10,6 +10,19 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(distribution(a, a[::-1]), 100)
         # All values beyond the top boundary overlap only the highest decile.
         self.assertEqual(distribution(a, np.repeat(1800, 1500)), 10)
+
+    def test_shot_boundaries_and_first_peak(self):
+        a = np.zeros(7, dtype=[(key, float) for key in CH])
+        a["motion"] = [0, 4, 4, 99, 1, 3, 55]
+        a["edges"] = [1, 2, 3, 9, 1, 5, 7]
+        out = shot_breakdown(a, a, [(0, "turn"), (3, "exit"), (6, "flash")])
+        self.assertEqual(out["motion"]["rows"], [
+            {"mean": 4, "peak": 4, "at": 2},
+            {"mean": 2, "peak": 3, "at": 6}, None
+        ])
+        self.assertEqual(out["edges"]["rows"][1], {"mean": 5, "peak": 9, "at": 4})
+        self.assertEqual(out["edges"]["rows"][2]["at"], 7)
+        self.assertEqual(out["edges"]["band"], [1, 7.8])
 
     def test_known_wheel_motion(self):
         size = 100

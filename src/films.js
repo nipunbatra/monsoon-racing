@@ -3,9 +3,12 @@ import second from './run2.json'
 import third from './run3.json'
 import fourth from './run4.json'
 import fifth from './run5.json'
+import sixth from './run6.json'
 
 // Newest first. Each motion file describes the frames in presentation order.
 export const films = [
+  { id:6,slug:'vi',name:'Crosswind',tag:'Driver camera',data:sixth,
+    note:'Watch the driver catch the slide from inside the halo. The rear-axle replay shows the tyre pushing water sideways as the car regains grip.' },
   { id:5,slug:'v',name:'Slipstream',tag:'Rain race',data:fifth,
     note:'Car 02 closes in through the spray. Watch from the cockpit as car 27 holds its line across the bridge.' },
   { id:4,slug:'iv',name:'First Light',tag:'Dawn race',data:fourth,
