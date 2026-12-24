@@ -307,6 +307,7 @@ function App(){
    </div>
  </div>
  <Trace film={film} frame={frame} seek={jump}/>
+ <a href="./varanasi/" className="nextFilm flex items-center"><img alt="" src="./varanasi/shot-4.jpg"/><div><span className="eyebrow">India in Motion</span><h3>Ganga Aarti · Varanasi</h3></div><ArrowUpRight className="ml-auto" size={21}/></a>
  <footer className="flex items-center justify-between"><span>Car 27 &nbsp; / &nbsp; {active[1]}</span><span>Frame {pad(frame+1,4)} &nbsp; / &nbsp; 1500 &nbsp; · &nbsp; 50 fps</span></footer>
  {notes&&<Notes close={()=>setNotes(false)}/>}
  </main>

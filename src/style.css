@@ -156,3 +156,10 @@ aside{gap:13px}.versions{gap:8px}
 footer{font-size:10px;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.nextFilm{border-bottom:1px solid var(--line);padding:22px 0;gap:20px}
+.nextFilm img{width:clamp(88px,10vw,146px);border-radius:3px}
+.nextFilm h3{margin-top:3px;font-size:clamp(14px,1.4vw,22px);letter-spacing:-.025em}
+.nextFilm .eyebrow{color:#efbd83}
+.nextFilm:hover{color:#efbd83}
+@media(max-width:500px){.nextFilm{gap:12px}.nextFilm .eyebrow{font-size:10px}}
